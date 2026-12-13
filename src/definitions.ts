@@ -239,6 +239,9 @@ export interface ConnectClientOptions extends TimeoutOptions {
    * Disable it when the services are not needed: `connect` then resolves as soon as the
    * connection is up, even when the discovery returned no services, which is the behaviour
    * of Capacitor 8.
+   * The services are always discovered; this option only decides whether `connect` waits
+   * for them. `skipDescriptorDiscovery` does not change that: the service discovery still
+   * runs, and on Android it only leaves the descriptors out of the `getServices()` result.
    * It has no effect on iOS, which always discovers the services during a connect, nor on
    * web, which discovers them lazily.
    * @default true
