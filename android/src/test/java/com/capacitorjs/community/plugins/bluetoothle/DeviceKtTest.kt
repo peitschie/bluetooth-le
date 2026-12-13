@@ -102,6 +102,18 @@ class DeviceKtTest : TestCase() {
         assertEquals(2, count)
     }
 
+    fun testDisconnectNotifierSuppressStopsTheEvent() {
+        // A connection that never completed must not report a disconnect on top of the
+        // rejection the caller already got.
+        var count = 0
+        val notifier = DisconnectNotifier()
+
+        notifier.suppress()
+        notifier.notify { count++ }
+
+        assertEquals(0, count)
+    }
+
     fun testEmptyDiscoveryRetryGrowsDelayThenGivesUp() {
         val retry = EmptyDiscoveryRetry(maxRetries = 3, baseDelayMs = 300L)
 

@@ -231,6 +231,20 @@ export interface ConnectClientOptions extends TimeoutOptions {
    */
   skipDescriptorDiscovery?: boolean;
   /**
+   * Require the services to be discovered before `connect` resolves, on **Android**.
+   * Some Android stacks report a successful service discovery with an empty service list
+   * right after connecting. With this enabled, `connect` retries the discovery and only
+   * resolves once the services are known; when they stay empty, the connection is dropped
+   * and `connect` is rejected.
+   * Disable it when the services are not needed: `connect` then resolves as soon as the
+   * connection is up, even when the discovery returned no services, which is the behaviour
+   * of Capacitor 8.
+   * It has no effect on iOS, which always discovers the services during a connect, nor on
+   * web, which discovers them lazily.
+   * @default true
+   */
+  requireServicesOnConnect?: boolean;
+  /**
    * Only discover these services during connection, instead of all of them.
    * On iOS, connecting does not resolve until every service and characteristic
    * has been discovered, which dominates connection time for a device that
